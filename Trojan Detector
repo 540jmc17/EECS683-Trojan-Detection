@@ -1,10 +1,22 @@
+import argparse
+from pathlib import Path
+
 import pandas as pd
 from sklearn.ensemble import IsolationForest
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import accuracy_score, precision_score, recall_score, confusion_matrix
 
 
-data = pd.read_csv("results/design8_features.csv")
+from src.netlist_parser import parse_netlist
+
+parser = argparse.ArgumentParser(description="Detect suspicious nets and compare them with labeled gates.")
+parser.add_argument("design", nargs="?", choices=("design8", "design48"))
+args = parser.parse_args()
+design = args.design or "design8"
+root = Path(__file__).resolve().parent
+circuits = root / "netlists" / "trojan"
+
+data = pd.read_csv(root / "results" / f"{design}_features.csv")
 print("\nCSV COLUMN NAMES:")
 print(data.columns.tolist())
 
@@ -14,7 +26,7 @@ print(data.head())
 
 trojan_gates = set()
 
-with open("trojan_info_design8_original.txt", "r") as file:
+with open(circuits / f"Trojan_info_{design}.txt", "r") as file:
     reading = False
 
     for line in file:
@@ -57,9 +69,18 @@ print("First 20 Trojan gate names:", list(trojan_gates)[:20])
 print("\nCSV net names:")
 print(data["net_name"].head(20).tolist())
 
-print("\nMatching names:")
-print(set(data["net_name"]) & trojan_gates)
-data["actual"] = data["net_name"].isin(trojan_gates).astype(int)
+circuit = parse_netlist(circuits / f"{design}.v")
+cells = circuit["gates"] + circuit["flip_flops"]
+drivers = {cell["output"]: cell["name"] for cell in cells}
+if len(drivers) != len(cells):
+    raise ValueError(f"{design} has multiple drivers for a net")
+data["gate_name"] = data["net_name"].map(drivers)
+matched = set(data["gate_name"].dropna()) & trojan_gates
+print("\nMatching gate names:")
+print(sorted(matched))
+if matched != trojan_gates:
+    raise ValueError(f"Labeled gates missing from feature rows: {sorted(trojan_gates - matched)}")
+data["actual"] = data["gate_name"].isin(trojan_gates).astype(int)
 
 actual = data["actual"]
 predicted = data["prediction"]
@@ -77,6 +98,8 @@ print("Accuracy:", accuracy_score(actual, predicted))
 print("Precision:", precision_score(actual, predicted, zero_division=0))
 print("Recall:", recall_score(actual, predicted, zero_division=0))
 
-data.to_csv("detection_results.csv", index=False)
+output = root / "results" / f"{design}_detection.csv" if args.design else Path("detection_results.csv")
+data.to_csv(output, index=False)
+print(f"Saved predictions to {output}")
 
 print("Done")
