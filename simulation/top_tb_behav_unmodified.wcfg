@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="top_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="top_tb" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="502.132 ns"></ZoomEndTime>
+      <Cursor1Time time="999.951 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="157"></NameColumnWidth>
+      <ValueColumnWidth column_width="152"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="13" />
+   <wvobject fp_name="/top_tb/n0" type="logic">
+      <obj_property name="ElementShortName">n0</obj_property>
+      <obj_property name="ObjectShortName">n0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n1" type="logic">
+      <obj_property name="ElementShortName">n1</obj_property>
+      <obj_property name="ObjectShortName">n1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n2" type="logic">
+      <obj_property name="ElementShortName">n2</obj_property>
+      <obj_property name="ObjectShortName">n2</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n3" type="logic">
+      <obj_property name="ElementShortName">n3</obj_property>
+      <obj_property name="ObjectShortName">n3</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n4" type="array">
+      <obj_property name="ElementShortName">n4[1:0]</obj_property>
+      <obj_property name="ObjectShortName">n4[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n5" type="array">
+      <obj_property name="ElementShortName">n5[1:0]</obj_property>
+      <obj_property name="ObjectShortName">n5[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n6" type="logic">
+      <obj_property name="ElementShortName">n6</obj_property>
+      <obj_property name="ObjectShortName">n6</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n7" type="logic">
+      <obj_property name="ElementShortName">n7</obj_property>
+      <obj_property name="ObjectShortName">n7</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n8" type="array">
+      <obj_property name="ElementShortName">n8[6:0]</obj_property>
+      <obj_property name="ObjectShortName">n8[6:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n9" type="array">
+      <obj_property name="ElementShortName">n9[6:0]</obj_property>
+      <obj_property name="ObjectShortName">n9[6:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n10" type="array">
+      <obj_property name="ElementShortName">n10[3:0]</obj_property>
+      <obj_property name="ObjectShortName">n10[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n11" type="array">
+      <obj_property name="ElementShortName">n11[3:0]</obj_property>
+      <obj_property name="ObjectShortName">n11[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/n12" type="array">
+      <obj_property name="ElementShortName">n12[3:0]</obj_property>
+      <obj_property name="ObjectShortName">n12[3:0]</obj_property>
+   </wvobject>
+</wave_config>
