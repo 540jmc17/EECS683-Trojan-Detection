@@ -10,7 +10,7 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, confu
 from src.netlist_parser import parse_netlist
 
 parser = argparse.ArgumentParser(description="Detect suspicious nets and compare them with labeled gates.")
-parser.add_argument("design", nargs="?", choices=("design8", "design48"))
+parser.add_argument("design", nargs="?", choices=("design8", "design48", "design8_modified"))
 args = parser.parse_args()
 design = args.design or "design8"
 root = Path(__file__).resolve().parent
