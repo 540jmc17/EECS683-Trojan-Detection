@@ -17,8 +17,8 @@ We will extract security-related features, develop a Trojan detection method, an
 |---|---|
 | Jake | Netlist Parser — Read circuit files and identify gates, wires, and connections |
 | Bryant | Structural Features — Calculate fan-in, fan-out, logic depth, etc. |
-| Person 3 | Security Features & Validation — Calculate controllability, observability, rarity, and verify results |
-| Person 4 | Trojan Detection — Implement unsupervised detection and evaluate performance |
+| Umair | Security Features & Validation — Calculate controllability, observability, rarity, and verify results |
+| Zac | Trojan Detection — Implement unsupervised detection and evaluate performance |
 | Janna | Trojan Modification & Simulation — Modify Trojan logic and test circuit behavior |
 
 Everyone will contribute to integration, debugging, adversarial testing, and the final report.
